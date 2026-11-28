@@ -455,7 +455,7 @@ function MultiSeriesLineChart({ series = [], metricKey = 'orders', formatValFn, 
 }
 
 export default function AdminDashboard() {
-  const { selectedBranchId, setSelectedBranchId } = useAdminBranch();
+  const { selectedBranchId, setSelectedBranchId, availableBranches } = useAdminBranch();
   
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -716,10 +716,21 @@ export default function AdminDashboard() {
                 onChange={e => setSelectedBranchId(e.target.value)}
                 style={{ fontSize: '0.76rem', height: '32px', padding: '0 8px', borderRadius: '6px', minWidth: '170px' }}
               >
-                <option value="all">All Branches</option>
-                <option value="vijaynagar-mysuru">Vijayanagar Second Stage</option>
-                <option value="vijaynagar-2nd-stage-mysuru">Vijayanagar Fourth Stage</option>
-                <option value="kuvempunagar-1st-stage-mysuru">Kuvempunagar First Stage (Closed)</option>
+                {availableBranches && availableBranches.length > 0 ? (
+                  availableBranches.map(branch => (
+                    <option key={branch.id} value={branch.id}>
+                      {branch.shortName}
+                    </option>
+                  ))
+                ) : (
+                  <>
+                    <option value="all">All Branches</option>
+                    <option value="vijaynagar-mysuru">Vijayanagar Second Stage</option>
+                    <option value="vijaynagar-2nd-stage-mysuru">Vijayanagar Fourth Stage</option>
+                    <option value="kuvempunagar-1st-stage-mysuru">Kuvempunagar First Stage (Closed)</option>
+                    <option value="bogadi-mysuru">Bogadi</option>
+                  </>
+                )}
               </select>
             </div>
           </div>
@@ -1071,6 +1082,7 @@ export default function AdminDashboard() {
                   if (cleanName.includes('2nd Stage')) cleanName = 'Vijayanagar Second Stage';
                   if (cleanName.includes('4th Stage')) cleanName = 'Vijayanagar Fourth Stage';
                   if (cleanName.includes('1st Stage')) cleanName = 'Kuvempunagar First Stage (Closed)';
+                  if (cleanName.includes('Bogadi')) cleanName = 'Bogadi';
                   return { label: cleanName, val: o.revenue };
                 })}
                 formatValFn={formatCurrency}
@@ -1082,6 +1094,7 @@ export default function AdminDashboard() {
                   if (cleanName.includes('2nd Stage')) cleanName = 'Vijayanagar Second Stage';
                   if (cleanName.includes('4th Stage')) cleanName = 'Vijayanagar Fourth Stage';
                   if (cleanName.includes('1st Stage')) cleanName = 'Kuvempunagar First Stage (Closed)';
+                  if (cleanName.includes('Bogadi')) cleanName = 'Bogadi';
                   return { label: cleanName, val: o.revenue };
                 })}
                 isDonut={true}
@@ -1256,6 +1269,7 @@ export default function AdminDashboard() {
                     if (cleanName.includes('2nd Stage')) cleanName = 'Vijayanagar 2nd';
                     if (cleanName.includes('4th Stage')) cleanName = 'Vijayanagar 4th';
                     if (cleanName.includes('1st Stage')) cleanName = 'Kuvempunagar 1st (Closed)';
+                    if (cleanName.includes('Bogadi')) cleanName = 'Bogadi';
                     return (
                       <tr key={outlet.id}>
                         <td style={{ fontWeight: 'bold' }}>{cleanName}</td>

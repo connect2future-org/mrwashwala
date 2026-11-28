@@ -105,11 +105,18 @@ export const branches = [
 ];
 
 export const adminBranches = [
-  ...branches.filter(b => b.isActive),
+  {
+    ...branches.find(b => b.id === "vijaynagar-mysuru"),
+    shortName: "Vijayanagar Second Stage"
+  },
+  {
+    ...branches.find(b => b.id === "vijaynagar-2nd-stage-mysuru"),
+    shortName: "Vijayanagar Fourth Stage"
+  },
   {
     id: "kuvempunagar-1st-stage-mysuru",
     name: "Mr. WashWala - Kuvempu Nagar 1st Stage, Mysuru (Closed)",
-    shortName: "Kuvempu Nagar 1st Stage (Closed)",
+    shortName: "Kuvempunagar First Stage (Closed)",
     businessName: SHARED_BUSINESS_INFO.businessName,
     address: {
       line1: "Main Road",
@@ -126,5 +133,9 @@ export const adminBranches = [
     isActive: false,
     isClosed: true,
     businessHours: DEFAULT_BUSINESS_HOURS
+  },
+  {
+    ...branches.find(b => b.id === "bogadi-mysuru"),
+    shortName: "Bogadi"
   }
 ];

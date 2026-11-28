@@ -25,6 +25,12 @@ const adminBranches = [
     shortName: "Kuvempu Nagar 1st Stage (Closed)",
     isActive: false,
     isClosed: true
+  },
+  {
+    id: "bogadi-mysuru",
+    name: "Mr. WashWala - Bogadi, Mysuru",
+    shortName: "Bogadi",
+    isActive: true
   }
 ];
 
@@ -476,6 +482,7 @@ router.get('/', async (req, res) => {
       if (cleanName.includes('2nd Stage')) cleanName = 'Vijayanagar 2nd Stage';
       if (cleanName.includes('4th Stage')) cleanName = 'Vijayanagar 4th Stage';
       if (cleanName.includes('1st Stage')) cleanName = 'Kuvempunagar 1st Stage (Closed)';
+      if (cleanName.includes('Bogadi')) cleanName = 'Bogadi';
       return {
         id: b.id,
         name: cleanName,
@@ -643,6 +650,7 @@ router.get('/', async (req, res) => {
       if (outletName.includes('2nd Stage')) outletName = 'Vijayanagar Second Stage';
       if (outletName.includes('4th Stage')) outletName = 'Vijayanagar Fourth Stage';
       if (outletName.includes('1st Stage')) outletName = 'Kuvempunagar First Stage (Closed)';
+      if (outletName.includes('Bogadi')) outletName = 'Bogadi';
       insights.push(`🏪 ${outletName} is the highest-performing outlet.`);
     } else {
       insights.push("Not enough data to generate this insight.");

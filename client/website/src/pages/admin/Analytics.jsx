@@ -1094,6 +1094,7 @@ export default function AdminAnalytics() {
                       if (cleanName.includes('2nd Stage')) cleanName = 'Vijayanagar 2nd Stage';
                       if (cleanName.includes('4th Stage')) cleanName = 'Vijayanagar 4th Stage';
                       if (cleanName.includes('1st Stage')) cleanName = 'Kuvempunagar 1st Stage (Closed)';
+                      if (cleanName.includes('Bogadi')) cleanName = 'Bogadi';
                       return { label: cleanName, val: o.revenue };
                     })}
                     formatValFn={formatCurrency}
@@ -1105,6 +1106,7 @@ export default function AdminAnalytics() {
                       if (cleanName.includes('2nd Stage')) cleanName = 'Vijayanagar 2nd Stage';
                       if (cleanName.includes('4th Stage')) cleanName = 'Vijayanagar 4th Stage';
                       if (cleanName.includes('1st Stage')) cleanName = 'Kuvempunagar 1st Stage (Closed)';
+                      if (cleanName.includes('Bogadi')) cleanName = 'Bogadi';
                       return { label: cleanName, val: o.revenue };
                     })}
                     isDonut={true}
@@ -1154,6 +1156,7 @@ export default function AdminAnalytics() {
                     if (cleanName.includes('2nd Stage')) cleanName = 'Vijayanagar 2nd';
                     if (cleanName.includes('4th Stage')) cleanName = 'Vijayanagar 4th';
                     if (cleanName.includes('1st Stage')) cleanName = 'Kuvempunagar 1st (Closed)';
+                    if (cleanName.includes('Bogadi')) cleanName = 'Bogadi';
                     return (
                       <tr key={out.id} style={{ background: isBest ? 'rgba(16, 185, 129, 0.03)' : '#ffffff', borderBottom: '1px solid #f1f5f9' }}>
                         <td style={{ fontWeight: 'bold', color: '#0f172a' }}>

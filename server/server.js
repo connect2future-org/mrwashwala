@@ -99,7 +99,7 @@ const allowedOrigins = new Set([
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin || allowedOrigins.has(origin)) {
+      if (!origin || allowedOrigins.has(origin) || (!isProduction && /^http:\/\/localhost:\d+$/.test(origin))) {
         callback(null, true);
         return;
       }

@@ -26,6 +26,12 @@ const adminBranches = [
     shortName: "Kuvempu Nagar 1st Stage (Closed)",
     isActive: false,
     isClosed: true
+  },
+  {
+    id: "bogadi-mysuru",
+    name: "Mr. WashWala - Bogadi, Mysuru",
+    shortName: "Bogadi",
+    isActive: true
   }
 ];
 
