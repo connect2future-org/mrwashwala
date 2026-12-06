@@ -7,6 +7,11 @@ const orderSchema = new mongoose.Schema(
       unique: true,
       required: true
     },
+    customerRef: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Customer',
+      default: null
+    },
     customer: {
       name: {
         type: String,
@@ -47,12 +52,69 @@ const orderSchema = new mongoose.Schema(
         unit: {
           type: String,
           required: true
+        },
+        surahiUnitCost: {
+          type: Number,
+          default: 0
+        },
+        surahiTotalCost: {
+          type: Number,
+          default: 0
         }
       }
     ],
     totalAmount: {
       type: Number,
       required: true
+    },
+    latitude: {
+      type: Number,
+      default: null
+    },
+    longitude: {
+      type: Number,
+      default: null
+    },
+    pickupDate: {
+      type: String,
+      trim: true,
+      default: ''
+    },
+    pickupTime: {
+      type: String,
+      trim: true,
+      default: ''
+    },
+    deliveryDate: {
+      type: String,
+      trim: true,
+      default: ''
+    },
+    paymentMethod: {
+      type: String,
+      trim: true,
+      default: ''
+    },
+    paymentStatus: {
+      type: String,
+      enum: ['Pending', 'Paid', 'Refunded'],
+      default: 'Pending'
+    },
+    orderSummary: {
+      type: String,
+      trim: true,
+      default: ''
+    },
+    // The branch our system automatically recommended based on distance.
+    recommendedBranch: {
+      id: { type: String, default: null },
+      name: { type: String, default: null }
+    },
+    // The branch the customer actually confirmed (may differ from recommendedBranch
+    // if they manually overrode the suggestion).
+    selectedBranch: {
+      id: { type: String, default: null },
+      name: { type: String, default: null }
     },
     status: {
       type: String,
