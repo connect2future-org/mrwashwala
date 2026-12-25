@@ -188,7 +188,7 @@ Both the web application and mobile application communicate with the exact same 
 
 ### 1. Website ↔ Backend Communication
 
-- Configured in [`client/website/src/api/api.js`](https://github.com/connect2future-org/mrwashwala/blob/main/client/website/src/api/api.js) via Axios.
+- Configured in [`client/website/src/api/api.js`](client/website/src/api/api.js) via Axios.
 - Resolves `VITE_API_URL` environment variable in production, defaulting to `http://localhost:5000` during local development.
 - Interacts with public endpoints (`/api/services`, `/api/reviews`, `/api/orders`) and admin endpoints (`/api/admin/*`, `/api/analytics`, `/api/inventory`).
 
