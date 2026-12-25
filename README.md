@@ -1,3 +1,106 @@
+# Git Workflow & Branch Naming Convention
+
+All contributors working on the Mr. WashWala project must follow the standard Git branching and naming conventions.
+
+## 1. Branch Naming Format
+
+Use the following format:
+
+```text
+<type>/<short-description>
+```
+
+For tasks associated with a ticket:
+
+```text
+<type>/<ticket-id>-<short-description>
+```
+
+## 2. Branch Types
+
+| Prefix | Purpose | Example |
+|---|---|---|
+| `main` | Default integration branch | `main` |
+| `feature/` | New functionality or enhancements | `feature/add-new-branch-details` |
+| `fix/` | Bug fixes | `fix/branch-location-validation` |
+| `hotfix/` | Urgent production fixes | `hotfix/order-processing-error` |
+| `refactor/` | Code restructuring | `refactor/branch-service` |
+| `docs/` | Documentation updates | `docs/update-project-readme` |
+| `test/` | Testing-related changes | `test/branch-api-coverage` |
+| `chore/` | Maintenance and configuration | `chore/update-dependencies` |
+
+## 3. Naming Rules
+
+- Use lowercase letters.
+- Use hyphens (`-`) to separate words (kebab-case).
+- Use meaningful and descriptive names.
+- Include the ticket ID whenever available.
+- Avoid spaces, underscores and personal names.
+- Keep branch names concise and relevant to the task.
+- Maintain one feature, fix or task per branch.
+
+## 4. Base Branch
+
+The default branch for this repository is:
+
+`main`
+
+All development branches should be created from the latest `main` branch.
+
+## 5. Creating a New Branch
+
+```bash
+# Switch to main
+git checkout main
+
+# Get the latest changes
+git pull origin main
+
+# Create a feature branch
+git checkout -b feature/add-new-branch-details
+
+# Push the branch to GitHub
+git push -u origin feature/add-new-branch-details
+```
+
+## 6. Development Workflow
+
+1. Switch to the latest `main` branch.
+2. Create a new branch following the naming convention.
+3. Implement the assigned functionality.
+4. Commit changes with meaningful commit messages.
+5. Push the branch to GitHub.
+6. Create a Pull Request targeting `main`.
+7. Address review comments and resolve requested changes.
+8. Merge after approval and successful checks.
+9. Delete the feature branch after merging.
+
+## 7. Pull Request Naming
+
+Recommended format:
+
+```text
+[TYPE] Short description
+```
+
+Examples:
+
+- `[FEATURE] Add new branch details`
+- `[FIX] Resolve branch location issue`
+- `[REFACTOR] Improve branch management`
+- `[DOCS] Update project documentation`
+
+## 8. Important Guidelines
+
+- Do not commit directly to `main`.
+- Always create Pull Requests for code integration.
+- Do not reuse completed feature branches.
+- Avoid mixing unrelated changes in a single branch.
+- Keep branches synchronised with the latest `main`.
+- Ensure relevant tests pass before raising a Pull Request.
+
+---
+
 # Mr. WashWala
 
 Mr. WashWala is an end-to-end digital laundry booking and operations management platform. The system connects retail laundry customers and franchise branch operations through modern digital interfaces (responsive web and cross-platform mobile apps) backed by a centralized Node.js/Express API and MongoDB database.
@@ -81,19 +184,21 @@ mrwashwala/
 
 ## API Communication Architecture
 
-Both the web application and mobile application communicate with the exact same Node.js/Express backend API:
+Both the web application and mobile application communicate with the exact same Node.js/Express backend API.
 
 ### 1. Website ↔ Backend Communication
-- Configured in [`client/website/src/api/api.js`](client/website/src/api/api.js) via Axios.
+
+- Configured in [`client/website/src/api/api.js`](https://github.com/connect2future-org/mrwashwala/blob/main/client/website/src/api/api.js) via Axios.
 - Resolves `VITE_API_URL` environment variable in production, defaulting to `http://localhost:5000` during local development.
 - Interacts with public endpoints (`/api/services`, `/api/reviews`, `/api/orders`) and admin endpoints (`/api/admin/*`, `/api/analytics`, `/api/inventory`).
 
 ### 2. Mobile (Android & iOS) ↔ Backend Communication
-- Configured in [`client/mobile/lib/core/config/api_config.dart`](client/mobile/lib/core/config/api_config.dart).
+
+- Configured in [`client/mobile/lib/core/config/api_config.dart`](https://github.com/connect2future-org/mrwashwala/blob/main/client/mobile/lib/core/config/api_config.dart).
 - Automatically adapts base URLs according to the runtime platform:
-  - **Android Emulator**: `http://10.0.2.2:5000/api` (routes to host machine `localhost:5000`)
-  - **iOS Simulator / Localhost**: `http://127.0.0.1:5000/api`
-  - **Custom Base URL**: Configurable at launch via `--dart-define=API_BASE_URL=<URL>`
+  - **Android Emulator**: `http://10.0.2.2:5000/api` (routes to host machine `localhost:5000`).
+  - **iOS Simulator / Localhost**: `http://127.0.0.1:5000/api`.
+  - **Custom Base URL**: Configurable at launch via `--dart-define=API_BASE_URL=<URL>`.
 - Secure customer authentication with Bearer JWT tokens stored in `flutter_secure_storage`.
 - Customer routes include `/api/customer/auth`, `/api/customer/profile`, `/api/customer/addresses`, `/api/customer/orders`, and `/api/customer/reviews`.
 
@@ -102,6 +207,7 @@ Both the web application and mobile application communicate with the exact same 
 ## Getting Started & Basic Commands
 
 ### Prerequisites
+
 - **Node.js**: >= 18.x
 - **Flutter SDK**: >= 3.13.5 / Dart >= 3.13.5
 - **MongoDB**: Local MongoDB instance or MongoDB Atlas connection URI
@@ -145,7 +251,7 @@ npm install
 # Start Vite local development server (default: http://localhost:5173)
 npm run dev
 
-# Build production bundle (outputs to client/website/dist/)
+# Build production bundle
 npm run build
 
 # Preview production build locally
@@ -169,12 +275,11 @@ flutter pub get
 # Run static analysis
 flutter analyze
 
-# Execute test suite (120+ unit and widget tests)
+# Execute test suite
 flutter test
 
 # Build Android Debug APK
 flutter build apk --debug
-# Output: client/mobile/build/app/outputs/flutter-apk/app-debug.apk
 
 # Launch on connected Android emulator or device
 flutter run
@@ -191,4 +296,3 @@ All project documentation is consolidated under [`client/docs/`](client/docs/REA
 - **[API Research & Contracts](client/docs/api-research/README.md)**: Customer order history data source audit, endpoint specifications, and integration contracts.
 - **[Mobile Screenshots & Assets](client/docs/mobile-screenshots/README.md)**: Mobile UI captures, customer flow verification, and launcher icon designs.
 - **[Website Screenshots](client/docs/website-screenshots/README.md)**: Website responsive UI captures and design audits.
-
